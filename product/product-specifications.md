@@ -125,7 +125,7 @@ Configures and displays the current iteration goals
   - Goals can be removed from the list using the "cross" icon next to each goal
   - Text introduced in the input field can be added to the list of goals when clicking the "Add Goal" button
   - Checkbox for each Goal to mark as resolved
-  - Visual distinction between resolved/unresolved blockers
+  - Visual distinction between resolved/unresolved impediments
   - Multiple goals support
 
 ### 3. Update focus points
@@ -149,18 +149,18 @@ Allows the Scrum Master to define the focus points of the team members for the d
 Allows the Scrum Master to create a list of impediments exposed by participants during the Stand-up meeting
 
 - Configuration Options:
-  - Input field for adding blocker item
+  - Input field for adding impediment item
   - "Add Impediment" button
 - Display:
-  - Shows the list of blockers as checkboxes
-  - Shows a "cross" icon next to each goal to remove the blocker
+  - Shows the list of impediments as checkboxes
+  - Shows a "cross" icon next to each goal to remove the impediment
 - Features:
   - Impediments persist throughout the iteration
   - Impediments completion state persist throughout the iteration
-  - Blockers can be removed from the list using the "cross" icon next to each goal
+  - Impediments can be removed from the list using the "cross" icon next to each goal
   - Text introduced in the input field can be added to the list of Impediments focus points when clicking the "Add Impediment" button
   - Checkbox for each impediment to mark as resolved
-  - Visual distinction between resolved/unresolved blockers
+  - Visual distinction between resolved/unresolved impediments
   - Multiple Impediments support
 
 ### 5. Participants Section
@@ -253,50 +253,5 @@ Displays the list of meeting participants
 
 1. Reduced time spent in daily sessions
 2. Improved tracking of sprint goals
-3. Better blocker management
+3. Improved impediments management
 4. Enhanced team collaboration
-
-# Future Enhancements Backlog
-
-## Data Management
-
-1. Iteration History
-   - View past iterations
-   - Archive old sprint data
-   - Export/import functionality (format TBD)
-2. Analytics features
-   - Sprint metrics
-   - Team velocity tracking
-
-## Integration Features
-
-1. Azure DevOps Integration
-   - Pull work items
-   - Display in separate section
-   - Read-only integration
-2. Jira Integration
-   - Pull work items
-   - Display in separate section
-   - Read-only integration
-3. Sprint metrics and reporting
-
-## Enhanced Sprint Management
-
-1. Sprint Goals Progress Tracking
-   - Percentage complete tracking
-   - Visual progress indicators
-2. Advanced Data Organisation
-   - Separate storage per iteration
-   - Better data structuring
-   - Search and filter capabilities
-
-## Additional Features
-
-1. Specific UI/UX design preferences
-   1. Brand-able design (for projects and/or corporate integration)
-2. Automated cleanup for new iterations
-3. Meeting timer functionality
-4. Remote participant status indicators (?)
-5. Collaboration features (e.g., rooms, real-time updates, commenting)
-6. Scalability expectations
-7. Compliance and security requirements
