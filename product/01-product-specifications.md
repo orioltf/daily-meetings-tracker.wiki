@@ -14,8 +14,6 @@
     - [5. Participants Section](#5-participants-section)
 - [Success Metrics](#success-metrics)
 
----
-
 # Product Overview
 
 This is browser-based application designed to streamline and enhance the management of dailies or stand-up meetings. The application aims to help improve team communication, track iteration progress, and maintain focus on iteration goals, without requiring authentication, while storing data locally in the browser.
