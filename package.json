@@ -4,8 +4,13 @@
   "description": "Wiki for the `daily-meetings-tracker` product",
   "main": "index.js",
   "scripts": {
+    "concat": "concat-md --ignore 'node_modules/**/*, Home.md' --decrease-title-levels --hide-anchor-links --toc ./ > build/Readme.md",
+    "preconcat": "rm -rf build && mkdir build",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "author": "Oriol Torrent Florensa",
-  "license": "AGPL-3.0-or-later"
+  "license": "AGPL-3.0-or-later",
+  "devDependencies": {
+    "concat-md": "0.5.1"
+  }
 }
