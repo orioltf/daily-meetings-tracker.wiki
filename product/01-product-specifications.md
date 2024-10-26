@@ -90,6 +90,7 @@ Configures and displays the current iteration goals
 - Features:
   - Goals persist throughout the iteration
   - Goals completion state persist throughout the iteration
+  - Resolved (checked) goals have a visual and accessible distinction between resolved and unresolved goals
   - Goals can be removed from the list using the "cross" icon next to each goal
   - Text introduced in the input field can be added to the list of goals when clicking the "Add Goal" button
   - Checkbox for each Goal to mark as resolved
