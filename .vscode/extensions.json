@@ -1,0 +1,18 @@
+{
+	"recommendations": [
+		"aaron-bond.better-comments",
+		"dbaeumer.vscode-eslint",
+		"editorconfig.editorconfig",
+		"esbenp.prettier-vscode",
+		"mikestead.dotenv",
+		"vivaxy.vscode-conventional-commits",
+		"streetsidesoftware.code-spell-checker",
+		"donjayamanne.githistory",
+		"codezombiech.gitignore",
+		"michelemelluso.gitignore",
+		"eamodio.gitlens",
+		"nhoizey.gremlins",
+		"yzhang.markdown-all-in-one",
+		"christian-kohler.path-intellisense"
+	]
+}
