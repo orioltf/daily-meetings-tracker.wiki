@@ -1,8 +1,3 @@
-- [Development Phases](#development-phases)
-  - [Phase 1 (MVP)](#phase-1-mvp)
-  - [Phase 2](#phase-2)
-  - [Phase 3](#phase-3)
-
 # Development Phases
 
 ## Phase 1 (MVP)

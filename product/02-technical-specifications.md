@@ -1,11 +1,3 @@
-- [Technical Specifications](#technical-specifications)
-  - [Tech Stack](#tech-stack)
-  - [Storage](#storage)
-  - [User Interface](#user-interface)
-  - [Browser Compatibility](#browser-compatibility)
-  - [Performance](#performance)
-  - [Data Security](#data-security)
-
 # Technical Specifications
 
 ## Tech Stack

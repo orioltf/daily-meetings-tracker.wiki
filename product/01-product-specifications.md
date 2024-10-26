@@ -1,19 +1,3 @@
-- [Product Overview](#product-overview)
-- [Key Features](#key-features)
-- [MVP Features](#mvp-features)
-  - [Core Functionality](#core-functionality)
-    - [1. Project Selection](#1-project-selection)
-    - [2. Sections setup](#2-sections-setup)
-    - [3. Start a new iteration](#3-start-a-new-iteration)
-    - [4. Date (and time) management](#4-date-and-time-management)
-  - [Main Sections](#main-sections)
-    - [1. General Information](#1-general-information)
-    - [2. Iteration Goals](#2-iteration-goals)
-    - [3. Update focus points](#3-update-focus-points)
-    - [4. Impediments](#4-impediments)
-    - [5. Participants Section](#5-participants-section)
-- [Success Metrics](#success-metrics)
-
 # Product Overview
 
 This is browser-based application designed to streamline and enhance the management of dailies or stand-up meetings. The application aims to help improve team communication, track iteration progress, and maintain focus on iteration goals, without requiring authentication, while storing data locally in the browser.
