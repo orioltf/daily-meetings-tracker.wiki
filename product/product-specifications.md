@@ -2,33 +2,17 @@
 - [Key Features](#key-features)
 - [MVP Features](#mvp-features)
   - [Core Functionality](#core-functionality)
-    - [**1. Project Selection**](#1-project-selection)
-    - [**2. Sections setup**](#2-sections-setup)
-    - [**3. Start a new iteration**](#3-start-a-new-iteration)
-    - [**4. Date (and time) management**](#4-date-and-time-management)
+    - [1. Project Selection](#1-project-selection)
+    - [2. Sections setup](#2-sections-setup)
+    - [3. Start a new iteration](#3-start-a-new-iteration)
+    - [4. Date (and time) management](#4-date-and-time-management)
   - [Main Sections](#main-sections)
     - [1. General Information](#1-general-information)
     - [2. Iteration Goals](#2-iteration-goals)
     - [3. Update focus points](#3-update-focus-points)
     - [4. Impediments](#4-impediments)
     - [5. Participants Section](#5-participants-section)
-  - [Technical Specifications](#technical-specifications)
-    - [Tech Stack](#tech-stack)
-    - [Storage](#storage)
-    - [User Interface](#user-interface)
-    - [Browser Compatibility](#browser-compatibility)
-    - [Performance](#performance)
-    - [Data Security](#data-security)
-- [Development Phases](#development-phases)
-  - [Phase 1 (MVP)](#phase-1-mvp)
-  - [Phase 2](#phase-2)
-  - [Phase 3](#phase-3)
-  - [**Success Metrics**](#success-metrics)
-- [Future Enhancements Backlog](#future-enhancements-backlog)
-  - [Data Management](#data-management)
-  - [Integration Features](#integration-features)
-  - [Enhanced Sprint Management](#enhanced-sprint-management)
-  - [Additional Features](#additional-features)
+- [Success Metrics](#success-metrics)
 
 ---
 
@@ -181,75 +165,7 @@ Displays the list of meeting participants
   - Checking team members in the Team List populates the List of participants
   - Clicking participants buttons in the "List of participants" or in the "List of already spoken participants" toggles the clicked participant to the alternative list
 
-## Technical Specifications
-
-### Tech Stack
-
-- Frontend:
-  - TypeScript
-  - Next.js with App Router
-  - CSS (with PostCSS) and CSS Modules where strictly required only. No Tailwind
-  - Shadcn/ui for components, with
-    - `default` style
-    - `rsc` true
-    - `tsx` true
-    - `cssVariables` true
-    - next-theme
-- Backend: None
-- Database: IndexedDB or localStorage (browser)
-- Deployment: Vercel
-
-### Storage
-
-- Browser-based storage (specific implementation TBD)
-- Data persistence across browser sessions
-- Project-specific data separation
-
-### User Interface
-
-- Clean, intuitive design
-- Responsive layout
-- No authentication required
-
-### Browser Compatibility
-
-- Modern browsers (Chrome, Firefox, Safari, Edge)
-- Progressive Web App capabilities for offline access
-
-### Performance
-
-- Fast loading times (<2s initial load)
-- Efficient local data management
-
-### Data Security
-
-- All data stored locally
-- No server-side storage
-- Data backup/export capabilities (future enhancement)
-
-# Development Phases
-
-## Phase 1 (MVP)
-
-1. Core UI implementation
-2. Local storage setup
-3. Basic configuration functionality
-4. All main sections implementation
-
-## Phase 2
-
-1. Integration with Azure DevOps
-2. Integration with Jira
-3. Sprint history tracking
-4. Enhanced data management
-
-## Phase 3
-
-1. Advanced features from backlog
-2. Performance optimisations
-3. Additional user experience improvements
-
-## **Success Metrics**
+# Success Metrics
 
 1. Reduced time spent in daily sessions
 2. Improved tracking of sprint goals

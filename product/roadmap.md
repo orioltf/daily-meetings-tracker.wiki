@@ -1,0 +1,44 @@
+# Roadmap
+
+## Data Management
+
+1. Iteration History
+   - View past iterations
+   - Archive old sprint data
+   - Export/import functionality (format TBD)
+2. Analytics features
+   - Sprint metrics
+   - Team velocity tracking
+
+## Integration Features
+
+1. Azure DevOps Integration
+   - Pull work items
+   - Display in separate section
+   - Read-only integration
+2. Jira Integration
+   - Pull work items
+   - Display in separate section
+   - Read-only integration
+3. Sprint metrics and reporting
+
+## Enhanced Sprint Management
+
+1. Sprint Goals Progress Tracking
+   - Percentage complete tracking
+   - Visual progress indicators
+2. Advanced Data Organisation
+   - Separate storage per iteration
+   - Better data structuring
+   - Search and filter capabilities
+
+## Additional Features
+
+1. Specific UI/UX design preferences
+   1. Brand-able design (for projects and/or corporate integration)
+2. Automated cleanup for new iterations
+3. Meeting timer functionality
+4. Remote participant status indicators (?)
+5. Collaboration features (e.g., rooms, real-time updates, commenting)
+6. Scalability expectations
+7. Compliance and security requirements
