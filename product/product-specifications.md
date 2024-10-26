@@ -50,19 +50,19 @@ This is browser-based application designed to streamline and enhance the managem
 
 ## Core Functionality
 
-### **1. Project Selection**
+### 1. Project Selection
 
 - Ability to create and switch between different projects
 - Project configurations stored separately
 - No authentication required
 
-### **2. Sections setup**
+### 2. Sections setup
 
 - Each section contains a display and a configuration areas, both visible all the time
 - Configuration settings stored per project to support multiple projects
 - Sections settings stored per project to support multiple projects
 
-### **3. Start a new iteration**
+### 3. Start a new iteration
 
 - Functionality:
   - It's triggered:
@@ -78,7 +78,7 @@ This is browser-based application designed to streamline and enhance the managem
       - A checked checkbox with a text that warns that the goals will be cleaned
       - An unchecked checkbox with a text that warns that the update focus points will be cleaned
 
-### **4. Date (and time) management**
+### 4. Date (and time) management
 
 - Functionality
   - Date and time management should be based on UTC for storing that kind of data
