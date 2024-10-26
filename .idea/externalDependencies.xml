@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ExternalDependencies">
+    <plugin id="Git4Idea" />
+    <plugin id="com.github.lppedd.idea-conventional-commit" />
+    <plugin id="com.github.lppedd.idea-conventional-commit-commitlint" />
+    <plugin id="com.vladsch.git-file-case-fixer" />
+    <plugin id="gr.jchrist.gitextender" />
+    <plugin id="intellij.prettierJS" />
+    <plugin id="mobi.hsz.idea.gitignore" />
+    <plugin id="org.editorconfig.editorconfigjetbrains" />
+    <plugin id="org.intellij.plugins.markdown" />
+    <plugin id="org.jetbrains.plugins.github" />
+    <plugin id="ru.adelf.idea.dotenv" />
+    <plugin id="zielu.gittoolbox" />
+  </component>
+</project>
