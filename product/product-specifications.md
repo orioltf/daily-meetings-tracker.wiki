@@ -55,6 +55,8 @@ This is browser-based application designed to streamline and enhance the managem
   - It sets the Code freeze date
   - It sets the iteration end date
   - It sets the iteration name
+  - It cleans up goals if the checkbox is activated
+  - It cleans up Update focus points if the checkbox is activated
 - Display:
   - Modal, screen or route, with:
     - Configuration options from "General Information"
