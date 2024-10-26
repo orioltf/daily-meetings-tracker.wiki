@@ -65,15 +65,15 @@ This is browser-based application designed to streamline and enhance the managem
 ### **3. Start a new iteration**
 
 - Functionality:
-  - It’s triggered:
+  - It's triggered:
     - the first day after the end date of the current iteration or
-    - when the application is started new and there’s no stored data from the app
+    - when the application is started new and there's no stored data from the app
   - It sets the Code freeze date
   - It sets the iteration end date
   - It sets the iteration name
 - Display:
   - Modal, screen or route, with:
-    - Configuration options from “General Information”
+    - Configuration options from "General Information"
     - If there was a previous iteration:
       - A checked checkbox with a text that warns that the goals will be cleaned
       - An unchecked checkbox with a text that warns that the update focus points will be cleaned
@@ -118,12 +118,12 @@ Configures and displays the current iteration goals
   - "Add Goal" button to add the introduced goal to the display list
 - Display:
   - Shows the list of iteration goals as checkboxes
-  - Shows a “cross” icon next to each goal to remove the goal
+  - Shows a "cross" icon next to each goal to remove the goal
 - Features:
   - Goals persist throughout the iteration
   - Goals completion state persist throughout the iteration
-  - Goals can be removed from the list using the “cross” icon next to each goal
-  - Text introduced in the input field can be added to the list of goals when clicking the “Add Goal” button
+  - Goals can be removed from the list using the "cross" icon next to each goal
+  - Text introduced in the input field can be added to the list of goals when clicking the "Add Goal" button
   - Checkbox for each Goal to mark as resolved
   - Visual distinction between resolved/unresolved blockers
   - Multiple goals support
@@ -136,12 +136,12 @@ Allows the Scrum Master to define the focus points of the team members for the d
   - Input field for adding update focus point
   - "Add Update focus point" button to add the introduced update focus to the display list
 - Display:
-  - The list of “Update focus points”
-  - Shows a “cross” icon next to each “Update focus” point to remove the update focus point
+  - The list of "Update focus points"
+  - Shows a "cross" icon next to each "Update focus" point to remove the update focus point
 - Features:
   - Update focus points persist throughout the iteration
-  - Update focus points can be removed from the list using the “cross” icon next to each update focus point
-  - Text introduced in the input field can be added to the list of Update focus points when clicking the “Add Update focus points” button
+  - Update focus points can be removed from the list using the "cross" icon next to each update focus point
+  - Text introduced in the input field can be added to the list of Update focus points when clicking the "Add Update focus points" button
   - Multiple Update focus points support
 
 ### 4. Impediments
@@ -153,12 +153,12 @@ Allows the Scrum Master to create a list of impediments exposed by participants 
   - "Add Impediment" button
 - Display:
   - Shows the list of blockers as checkboxes
-  - Shows a “cross” icon next to each goal to remove the blocker
+  - Shows a "cross" icon next to each goal to remove the blocker
 - Features:
   - Impediments persist throughout the iteration
   - Impediments completion state persist throughout the iteration
-  - Blockers can be removed from the list using the “cross” icon next to each goal
-  - Text introduced in the input field can be added to the list of Impediments focus points when clicking the “Add Impediment” button
+  - Blockers can be removed from the list using the "cross" icon next to each goal
+  - Text introduced in the input field can be added to the list of Impediments focus points when clicking the "Add Impediment" button
   - Checkbox for each impediment to mark as resolved
   - Visual distinction between resolved/unresolved blockers
   - Multiple Impediments support
@@ -168,7 +168,7 @@ Allows the Scrum Master to create a list of impediments exposed by participants 
 Displays the list of meeting participants
 
 - Configuration options:
-  - Text area for entering the team’s members name, comma separated
+  - Text area for entering the team's members name, comma separated
   - Team List: list of the team members as checkboxes
 - Display:
   - List of participants as buttons
@@ -179,7 +179,7 @@ Displays the list of meeting participants
   - Convert the comma separated list of names from the text-area to the Team List
   - Updating team members in the text-area updates the Team List and the list of participants. If a participant is removed from the text-area it is removed from every list
   - Checking team members in the Team List populates the List of participants
-  - Clicking participants buttons in the “List of participants” or in the “List of already spoken participants” toggles the clicked participant to the alternative list
+  - Clicking participants buttons in the "List of participants" or in the "List of already spoken participants" toggles the clicked participant to the alternative list
 
 ## Technical Specifications
 
