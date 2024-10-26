@@ -125,6 +125,7 @@ Allows the Scrum Master to create a list of impediments exposed by participants 
 - Features:
   - Impediments persist throughout the iteration
   - Impediments completion state persist throughout the iteration
+  - Resolved (checked) impediments have a visual and accessible distinction between resolved and unresolved impediments
   - Impediments can be removed from the list using the "cross" icon next to each goal
   - Text introduced in the input field can be added to the list of Impediments focus points when clicking the "Add Impediment" button
   - Checkbox for each impediment to mark as resolved
