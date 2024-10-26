@@ -36,8 +36,6 @@
 
 This is browser-based application designed to streamline and enhance the management of dailies or stand-up meetings. The application aims to help improve team communication, track iteration progress, and maintain focus on iteration goals, without requiring authentication, while storing data locally in the browser.
 
----
-
 # Key Features
 
 - Intuitive user interface with different sections: General Information, Iteration Goals, Update focus points, Impediments, and Participants
@@ -47,8 +45,6 @@ This is browser-based application designed to streamline and enhance the managem
 - Responsive design for accessibility across devices
 - Theme-able design (light-dark)
 - Configuration and state persistent across browser sessions
-
----
 
 # MVP Features
 
@@ -231,8 +227,6 @@ Displays the list of meeting participants
 - No server-side storage
 - Data backup/export capabilities (future enhancement)
 
----
-
 # Development Phases
 
 ## Phase 1 (MVP)
@@ -261,8 +255,6 @@ Displays the list of meeting participants
 2. Improved tracking of sprint goals
 3. Better blocker management
 4. Enhanced team collaboration
-
----
 
 # Future Enhancements Backlog
 
