@@ -2,7 +2,7 @@
 
 ## Data Management
 
-1. Iteration History
+1. Iteration History per project
    - View past iterations
    - Archive old sprint data
    - Export/import functionality (format TBD)
@@ -31,6 +31,7 @@
    - Separate storage per iteration
    - Better data structuring
    - Search and filter capabilities
+3. Transitions for participant list movements
 
 ## Additional Features
 
@@ -42,3 +43,4 @@
 5. Collaboration features (e.g., rooms, real-time updates, commenting)
 6. Scalability expectations
 7. Compliance and security requirements
+8. Storage optimization and cleanup strategies
