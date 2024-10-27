@@ -11,6 +11,7 @@ This is browser-based application designed to streamline and enhance the managem
 - Responsive design for accessibility across devices
 - Theme-able design (light-dark)
 - Configuration and state persistent across browser sessions
+- Single active iteration per project
 
 # MVP Features
 
@@ -21,12 +22,16 @@ This is browser-based application designed to streamline and enhance the managem
 - Ability to create and switch between different projects
 - Project configurations stored separately
 - No authentication required
+- Project-specific data isolation
 
 ### 2. Sections setup
 
-- Each section contains a display and a configuration areas, both visible all the time
+- Each section contains a display and a configuration areas
+- Configuration visibility:
+  - Desktop: Side-by-side layout
+  - Mobile/Tablet: Accordion-style layout using container queries
 - Configuration settings stored per project to support multiple projects
-- Sections settings stored per project to support multiple projects
+- Real-time updates without page refresh
 
 ### 3. Start a new iteration
 
@@ -40,8 +45,8 @@ This is browser-based application designed to streamline and enhance the managem
   - It cleans up goals if the checkbox is activated
   - It cleans up Update focus points if the checkbox is activated
 - Display:
-  - Modal, screen or route, with:
-    - Configuration options from "General Information"
+  - Separate route (`/project/[id]/iteration`)
+    - Shows configuration options from "General Information"
     - If there was a previous iteration:
       - A checked checkbox with a text that warns that the goals will be cleaned
       - An unchecked checkbox with a text that warns that the update focus points will be cleaned
@@ -49,9 +54,11 @@ This is browser-based application designed to streamline and enhance the managem
 ### 4. Date (and time) management
 
 - Functionality
-  - Date and time management should be based on UTC for storing that kind of data
+  - Date storage in UTC format
+  - Internal conversion handling for display
 - Display
-  - Date and time bits of data should be transformed to local date and time
+  - All dates shown in local time
+  - No UTC time display in UI
 
 ## Main Sections
 
@@ -150,6 +157,7 @@ Displays the list of meeting participants
   - Updating team members in the text-area updates the Team List and the list of participants. If a participant is removed from the text-area it is removed from every list
   - Checking team members in the Team List populates the List of participants
   - Clicking participants buttons in the "List of participants" or in the "List of already spoken participants" toggles the clicked participant to the alternative list
+  - No transitions in MVP (added to future backlog)
 
 # Success Metrics
 
