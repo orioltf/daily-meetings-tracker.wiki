@@ -1,26 +1,96 @@
 # Technical Specifications
 
+## Key Technical Principles
+
+- Minimize JavaScript usage where CSS can handle the functionality
+- Use container queries for responsive layouts instead of media queries
+- Store dates in UTC, display in local time
+- Leverage browser's local storage for all data persistence
+- Component-level state management without external libraries
+
 ## Tech Stack
 
 - Frontend:
   - TypeScript
   - Next.js with App Router
-  - CSS (with PostCSS) and CSS Modules where strictly required only. No Tailwind
+  - Styling:
+    - Primary: shadcn/ui with:
+      - minimal CSS Modules
+      - `default` style
+      - `rsc` true
+      - `tsx` true
+      - `cssVariables` true
+      - next-theme
+    - Theme support: CSS light-dark() function
+      ```
+        :root {
+          color-scheme: light dark;
+        }
+        body {
+          color: light-dark(#333b3c, #efefec);
+          background-color: light-dark(#efedea, #223a2c);
+        }
+      ```
+    - Responsive Design: CSS Container Queries for component-level responsiveness
   - Shadcn/ui for components, with
-    - `default` style
-    - `rsc` true
-    - `tsx` true
-    - `cssVariables` true
-    - next-theme
-- Backend: None
-- Database: IndexedDB or localStorage (browser)
+  - Backend: None
+- Storage: localStorage (see separate technical document for detailed analysis)
+- State Management: React's built-in features and custom hooks only
+- Data Persistence: Single iteration per project model
 - Deployment: Vercel
 
 ## Storage
 
-- Browser-based storage (specific implementation TBD)
+- Browser-based storage
 - Data persistence across browser sessions
 - Project-specific data separation
+
+Key considerations
+
+- Data structure complexity: We have nested data (projects, iterations, goals, updates, etc.)
+- Storage size: localStorage is limited to ~5MB while IndexedDB has much higher limits
+- Query needs: We'll need to query by project and iteration
+- Performance: We need fast access for real-time updates during daily sessions
+
+## Route Structure
+
+```
+/                   # Project selection
+/project/[id]       # Project dashboard
+/project/[id]/iteration  # Iteration management
+```
+
+## Project Structure
+
+```
+app/
+  layout.tsx
+  page.tsx (project selection)
+  iteration/
+    page.tsx
+  project/
+    [projectId]/
+      layout.tsx (project context)
+      page.tsx (daily view)
+```
+
+## Component Structure
+
+Use CSS container queries instead of media queries to make components more reusable.
+This allows to:
+
+- Make components responsive to their container rather than viewport
+- Reduce JS usage for responsive layouts
+- Improve reusability
+
+## State Management
+
+Use a hooks-based approach:
+
+- Custom hooks for IndexedDB/localStorage interactions
+- React's useReducer for complex state
+- URL state for project selection
+- Local component state for UI elements
 
 ## User Interface
 
