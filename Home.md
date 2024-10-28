@@ -14,7 +14,7 @@ Welcome to the daily-meetings-tracker wiki!
 ### Specifications
 
 [x] Add a detailed storage analysis (IndexedDB vs localStorage)
-[ ] Do a State management technical specification
+[x] Do a State management technical specification
 [ ] Focus on any specific section to detail further
 [ ] Add accessibility specifications
 
