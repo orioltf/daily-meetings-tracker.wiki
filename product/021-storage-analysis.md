@@ -84,7 +84,7 @@ interface Iteration {
 
 ## Recommendation
 
-localStorage
+✅ localStorage
 
 ### Rationale:
 
