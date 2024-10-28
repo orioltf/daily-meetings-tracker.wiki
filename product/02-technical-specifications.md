@@ -22,14 +22,14 @@
       - `cssVariables` true
       - next-theme
     - Theme support: CSS light-dark() function
-      ```
-        :root {
-          color-scheme: light dark;
-        }
-        body {
-          color: light-dark(#333b3c, #efefec);
-          background-color: light-dark(#efedea, #223a2c);
-        }
+      ```css
+      :root {
+      	color-scheme: light dark;
+      }
+      body {
+      	color: light-dark(#333b3c, #efefec);
+      	background-color: light-dark(#efedea, #223a2c);
+      }
       ```
     - Responsive Design: CSS Container Queries for component-level responsiveness
   - Shadcn/ui for components, with
