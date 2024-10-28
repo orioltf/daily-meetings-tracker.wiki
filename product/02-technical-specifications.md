@@ -21,6 +21,7 @@
       - `tsx` true
       - `cssVariables` true
       - next-theme
+    - No Tailwind!
     - Theme support: CSS light-dark() function
       ```css
       :root {
