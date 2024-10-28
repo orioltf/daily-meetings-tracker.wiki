@@ -136,6 +136,12 @@ Key error scenarios to handle:
 - Date validation utilities
 - Project and iteration data integrity checks
 - Sanitization and type checking
+- Key benefits of using Zod:
+  - Runtime type safety
+  - Automatic TypeScript type inference
+  - Rich validation API
+  - Composable schemas
+  - Better error messages
 
 ## Storage cleanup policies
 
