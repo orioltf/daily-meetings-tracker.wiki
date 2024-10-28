@@ -131,6 +131,13 @@ Key error scenarios to handle:
 - Invalid date inputs
 - Project/iteration state conflicts
 
+### Implementation Notes
+
+- All error handlers should be wrapped in try-catch blocks
+- Use the error toast system for user-facing errors
+- Implement error boundaries at key component boundaries
+- Log errors for debugging (consider adding error tracking in the future)
+
 ## Data Validation Rules
 
 - Date validation utilities
@@ -143,9 +150,23 @@ Key error scenarios to handle:
   - Composable schemas
   - Better error messages
 
+### Implementation Notes
+
+- Validate data before storage operations
+- Implement sanitization for user inputs
+- Perform date validations before storage operations
+- Add type checking for all data structures
+
 ## Storage cleanup policies
 
 - New iteration cleanup with configurable options
 - Project deletion functionality
 - Storage quota management
 - Warning system for storage limits
+
+### Implementation Notes
+
+- Implement cleanup confirmations for destructive actions
+- Add recovery mechanisms for failed cleanup operations
+- Monitor storage usage and show warnings at 80% capacity
+- Provide clear feedback for cleanup operations
