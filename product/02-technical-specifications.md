@@ -114,3 +114,31 @@ Use a hooks-based approach:
 - All data stored locally
 - No server-side storage
 - Data backup/export capabilities (future enhancement)
+
+## Error handling
+
+- Structured error types with severity levels
+- Custom error boundary component to catch React rendering errors
+- Toast notification system using shadcn/ui for user-facing errors
+- Specific handlers for storage, validation, and state errors
+
+Key error scenarios to handle:
+
+- Storage quota exceeded
+- Data corruption in localStorage
+- JSON parsing errors
+- Invalid date inputs
+- Project/iteration state conflicts
+
+## Data Validation Rules
+
+- Date validation utilities
+- Project and iteration data integrity checks
+- Sanitization and type checking
+
+## Storage cleanup policies
+
+- New iteration cleanup with configurable options
+- Project deletion functionality
+- Storage quota management
+- Warning system for storage limits
