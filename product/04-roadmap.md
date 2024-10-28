@@ -38,14 +38,18 @@
 7. Add data migration support for schema changes
 8. Consider implementing automatic data compression
 
-## Additional Features
+## UX features
 
 1. Specific UI/UX design preferences
    1. Brand-able design (for projects and/or corporate integration)
-2. Automated cleanup for new iterations
-3. Meeting timer functionality
-4. Remote participant status indicators (?)
-5. Collaboration features (e.g., rooms, real-time updates, commenting)
-6. Scalability expectations
-7. Compliance and security requirements
-8. Storage optimization and cleanup strategies
+2. Add undo/redo functionality
+
+## Additional Features
+
+1. Automated cleanup for new iterations
+2. Meeting timer functionality
+3. Remote participant status indicators (?)
+4. Collaboration features (e.g., rooms, real-time updates, commenting)
+5. Scalability expectations
+6. Compliance and security requirements
+7. Storage optimization and cleanup strategies
