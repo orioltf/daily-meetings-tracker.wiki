@@ -11,11 +11,21 @@ Welcome to the daily-meetings-tracker wiki!
 
 ## Next steps
 
-[ ] Create the initial React component structure based on this specification
+### Specifications
+
+[x] Add a detailed storage analysis (IndexedDB vs localStorage)
+[ ] Do a State management technical specification
 [ ] Focus on any specific section to detail further
 [ ] Add accessibility specifications
-[x] Add a detailed storage analysis (IndexedDB vs localStorage)
+
+### Business logic
+
+[ ] Add more specific error handling cases?
+[ ] Add more specific validation rules for any of the schemas?
+[ ] Create additional utility functions for common validation scenarios?
+[ ] Add examples of integration with form handling?
+
+### Components
+
 [ ] Do a complete directory structure
-[ ] Do a State management technical specification
-[ ] Updated product specification document with all our decisions
-[ ] State management technical specification
+[ ] Create the initial React component structure based on this specification
