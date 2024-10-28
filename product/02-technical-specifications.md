@@ -7,6 +7,7 @@
 - Store dates in UTC, display in local time
 - Leverage browser's local storage for all data persistence
 - Component-level state management without external libraries
+- Data Validation using Zod
 
 ## Tech Stack
 
