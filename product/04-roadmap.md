@@ -21,6 +21,7 @@
    - Display in separate section
    - Read-only integration
 3. Sprint metrics and reporting
+4. Concurrent tab access: changes made in one tab be immediately reflected in other open tabs
 
 ## Enhanced Iteration Management
 
