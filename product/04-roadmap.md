@@ -32,6 +32,7 @@
    - Better data structuring
    - Search and filter capabilities
 3. Transitions for participant list movements
+4. Add "Duration length" to the Iteration configuration as a possibility to calculate the end date of the iteration
 
 ## Additional Features
 
