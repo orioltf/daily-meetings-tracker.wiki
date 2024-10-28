@@ -38,7 +38,7 @@
 - Storage: localStorage (see separate technical document for detailed analysis)
 - State Management: React's built-in features and custom hooks only
 - Data Persistence: Single iteration per project model
-- Deployment: Vercel
+- Deployment: Vercel or Netlify (TBD)
 
 ## Storage
 
