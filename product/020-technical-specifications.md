@@ -157,6 +157,219 @@ Key error scenarios to handle:
 - Perform date validations before storage operations
 - Add type checking for all data structures
 
+#### Proposal for schemas and Zod validation
+
+```ts
+import { z } from "zod";
+
+// Base schemas for common fields
+const idSchema = z.string().uuid();
+const dateSchema = z.string().datetime();
+const nameSchema = z.string().min(1).max(100);
+
+// Schema for items with completion status
+const completableItemSchema = z.object({
+	id: idSchema,
+	text: z.string().min(1),
+	completed: z.boolean(),
+});
+
+// Schema for update points
+const updatePointSchema = z.object({
+	id: idSchema,
+	text: z.string().min(1),
+});
+
+// Schema for participants
+const participantSchema = z.object({
+	name: z.string().min(1),
+	hasSpoken: z.boolean(),
+});
+
+// Schema for iterations
+const iterationSchema = z
+	.object({
+		name: nameSchema,
+		codeFreezeDate: dateSchema,
+		endDate: dateSchema,
+		goals: z.array(completableItemSchema),
+		updatePoints: z.array(updatePointSchema),
+		impediments: z.array(completableItemSchema),
+		participants: z.array(participantSchema),
+	})
+	.refine((data) => new Date(data.codeFreezeDate) < new Date(data.endDate), {
+		message: "Code freeze date must be before iteration end date",
+		path: ["codeFreezeDate"],
+	});
+
+// Schema for projects
+const projectSchema = z.object({
+	id: idSchema,
+	name: nameSchema,
+	teamMembers: z.array(z.string().min(1)),
+	currentIteration: iterationSchema.optional(),
+});
+
+// Type inference
+export type Project = z.infer<typeof projectSchema>;
+export type Iteration = z.infer<typeof iterationSchema>;
+export type CompletableItem = z.infer<typeof completableItemSchema>;
+export type UpdatePoint = z.infer<typeof updatePointSchema>;
+export type Participant = z.infer<typeof participantSchema>;
+
+// Validation utilities
+export const validateProject = (data: unknown) => {
+	return projectSchema.safeParse(data);
+};
+
+export const validateIteration = (data: unknown) => {
+	return iterationSchema.safeParse(data);
+};
+
+// Partial validation schemas for updates
+export const partialProjectSchema = projectSchema.partial();
+export const partialIterationSchema = iterationSchema.partial();
+
+// Validation utilities for partial updates
+export const validatePartialProject = (data: unknown) => {
+	return partialProjectSchema.safeParse(data);
+};
+
+export const validatePartialIteration = (data: unknown) => {
+	return partialIterationSchema.safeParse(data);
+};
+
+// Custom validation hooks
+export const useProjectValidation = () => {
+	const validateNewProject = (data: unknown) => {
+		const result = validateProject(data);
+		if (!result.success) {
+			const errors = result.error.errors.map((err) => ({
+				path: err.path.join("."),
+				message: err.message,
+			}));
+			return { success: false, errors };
+		}
+		return { success: true, data: result.data };
+	};
+
+	const validateProjectUpdate = (data: unknown) => {
+		const result = validatePartialProject(data);
+		if (!result.success) {
+			const errors = result.error.errors.map((err) => ({
+				path: err.path.join("."),
+				message: err.message,
+			}));
+			return { success: false, errors };
+		}
+		return { success: true, data: result.data };
+	};
+
+	return { validateNewProject, validateProjectUpdate };
+};
+
+// Storage validation wrapper
+export const createValidatedStorage = () => {
+	const setItem = async <T extends keyof StorageSchemas>(
+		key: T,
+		value: unknown
+	): Promise<void> => {
+		const schema = storageSchemas[key];
+		const result = schema.safeParse(value);
+
+		if (!result.success) {
+			throw new Error(`Invalid data for ${key}: ${result.error.message}`);
+		}
+
+		localStorage.setItem(key, JSON.stringify(result.data));
+	};
+
+	const getItem = <T extends keyof StorageSchemas>(
+		key: T
+	): z.infer<StorageSchemas[T]> | null => {
+		const data = localStorage.getItem(key);
+		if (!data) return null;
+
+		const schema = storageSchemas[key];
+		const parsed = JSON.parse(data);
+		const result = schema.safeParse(parsed);
+
+		if (!result.success) {
+			console.error(`Invalid data in storage for ${key}:`, result.error);
+			return null;
+		}
+
+		return result.data;
+	};
+
+	return { setItem, getItem };
+};
+
+// Example usage with error handling
+export const useValidatedStorage = () => {
+	const storage = createValidatedStorage();
+
+	const safeSetItem = async <T extends keyof StorageSchemas>(
+		key: T,
+		value: unknown
+	) => {
+		try {
+			await storage.setItem(key, value);
+			return { success: true };
+		} catch (error) {
+			if (error instanceof z.ZodError) {
+				return {
+					success: false,
+					errors: error.errors.map((err) => ({
+						path: err.path.join("."),
+						message: err.message,
+					})),
+				};
+			}
+			throw error;
+		}
+	};
+
+	const safeGetItem = <T extends keyof StorageSchemas>(key: T) => {
+		try {
+			const data = storage.getItem(key);
+			return { success: true, data };
+		} catch (error) {
+			if (error instanceof z.ZodError) {
+				return {
+					success: false,
+					errors: error.errors.map((err) => ({
+						path: err.path.join("."),
+						message: err.message,
+					})),
+				};
+			}
+			throw error;
+		}
+	};
+
+	return { safeSetItem, safeGetItem };
+};
+
+// Storage schemas type mapping
+type StorageSchemas = {
+	projects: typeof projectSchema;
+	settings: z.ZodObject<{
+		theme: z.ZodEnum<["light", "dark"]>;
+		lastActiveProject: z.ZodString;
+	}>;
+};
+
+// Define storage schemas
+const storageSchemas: StorageSchemas = {
+	projects: projectSchema,
+	settings: z.object({
+		theme: z.enum(["light", "dark"]),
+		lastActiveProject: z.string().optional(),
+	}),
+};
+```
+
 ## Storage cleanup policies
 
 - New iteration cleanup with configurable options
