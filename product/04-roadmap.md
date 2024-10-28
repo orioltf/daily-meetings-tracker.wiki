@@ -33,6 +33,10 @@
    - Search and filter capabilities
 3. Transitions for participant list movements
 4. Add "Duration length" to the Iteration configuration as a possibility to calculate the end date of the iteration
+5. Add support for data export before cleanup
+6. Implement batch cleanup operations
+7. Add data migration support for schema changes
+8. Consider implementing automatic data compression
 
 ## Additional Features
 
