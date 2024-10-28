@@ -22,7 +22,7 @@
    - Read-only integration
 3. Sprint metrics and reporting
 
-## Enhanced Sprint Management
+## Enhanced Iteration Management
 
 1. Sprint Goals Progress Tracking
    - Percentage complete tracking
