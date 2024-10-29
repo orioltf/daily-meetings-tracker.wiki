@@ -39,6 +39,20 @@
 7. Add data migration support for schema changes
 8. Consider implementing automatic data compression
 
+## Enhanced Project Management
+
+1. Add additional Fields to the project:
+   - ID (auto-generated)
+   - Name (string)
+   - Code (string)
+   - Client (string)
+   - Current iteration (string)
+2. Show the current iteration status for each project in the list
+3. Add option to archive projects
+4. Give users the option to sort projects by different options: alphabetically, last accessed, creation date
+5. Maintain a history of recently accessed projects
+6. Handle corrupted project data by offering to duplicate an existing project (TBD how)
+
 ## UX features
 
 1. Specific UI/UX design preferences
