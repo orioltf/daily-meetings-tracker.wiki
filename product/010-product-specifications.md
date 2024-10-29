@@ -19,10 +19,10 @@ This is browser-based application designed to streamline and enhance the managem
 
 ### 1. Project Selection
 
-- Ability to create and switch between different projects
-- Project configurations stored separately
+- Ability to create different projects
+- Project configurations stored separately (Project-specific data isolation)
 - No authentication required
-- Project-specific data isolation
+- Users should be able to quickly switching between projects (e.g., dropdown in header)
 
 ### 2. Sections setup
 
