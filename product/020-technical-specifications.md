@@ -348,6 +348,45 @@ export const createValidatedStorage = () => {
 	};
 };
 
+// Add backup/export utility
+export const createStorageExport = () => {
+	return {
+		exportData: () => {
+			const projects = localStorage.getItem("projects");
+			const settings = localStorage.getItem("settings");
+
+			return {
+				version: "1.0",
+				timestamp: new Date().toISOString(),
+				data: {
+					projects: projects ? JSON.parse(projects) : null,
+					settings: settings ? JSON.parse(settings) : null,
+				},
+			};
+		},
+
+		importData: async (importData: unknown) => {
+			// Add validation for import data structure
+			const importSchema = z.object({
+				version: z.string(),
+				timestamp: z.string().datetime(),
+				data: z.object({
+					projects: projectSchema.nullable(),
+					settings: storageSchemas.settings.nullable(),
+				}),
+			});
+
+			const result = importSchema.safeParse(importData);
+			if (!result.success) {
+				throw new Error("Invalid import data format");
+			}
+
+			// Implement actual import logic
+			// ...
+		},
+	};
+};
+
 // Example usage with error handling
 export const useValidatedStorage = () => {
 	const storage = createValidatedStorage();
