@@ -1,5 +1,16 @@
 # Data structure proposal
 
+This document outlines the data structure design for the Daily Stand-up Meetings application. The application uses a hierarchical data model centered around Projects and Iterations. Each Project contains a single active Iteration, and each Iteration contains collections of Goals, Update Points, Impediments and Participants.
+
+The data structures are designed with the following principles:
+
+- Type safety through TypeScript interfaces
+- Data validation using Zod schemas
+- Efficient storage in localStorage
+- Clear relationships between entities
+
+Below are the detailed specifications for each data structure:
+
 1. Project
 
 | Field            | Type      | Description                    |

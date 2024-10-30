@@ -1,7 +1,5 @@
 # State Management Technical Specification
 
-## Overview
-
 This document outlines the state management architecture for the Daily Stand-up Meetings application. The application will use React's built-in features and custom hooks for state management, without external state management libraries.
 
 ## State Architecture
