@@ -4,53 +4,42 @@ This document outlines the state management architecture for the Daily Stand-up 
 
 ## State Architecture
 
+1. State Hierarchy
+   - Global state (React Context)
+   - URL state (Next.js)
+   - Local state (Components)
+   - Storage state (localStorage)
+2. State Synchronization
+   - Update patterns
+   - State dependencies
+   - Consistency guarantees
+
 ### 1. Global State Structure
 
-```typescript
-interface GlobalState {
-	// Project Data
-	currentProject: Project | null;
-	projects: Project[];
+State
 
-	// UI State
-	theme: "light" | "dark";
-	isLoading: boolean;
-	modals: {
-		[key: string]: boolean; // e.g., 'newProject', 'newIteration'
-	};
+| Field          | Type            | Description                           |
+| -------------- | --------------- | ------------------------------------- |
+| projects       | Project.id[]    | Array of all projects                 |
+| currentProject | Project or null | Currently selected project            |
+| settings       | Settings        | Global settings                       |
+| errors         | Error[]         | System-level errors and notifications |
 
-	// Error Handling
-	errors: {
-		formValidation: {
-			[formId: string]: {
-				[fieldId: string]: string[];
-			};
-		};
-		system: {
-			message: string;
-			severity: "error" | "warning" | "info";
-			id: string;
-		}[];
-	};
-}
+Settings
 
-interface Project {
-	id: string;
-	name: string;
-	teamMembers: string[];
-	currentIteration?: Iteration;
-}
+| Field             | Type                         | Description                      |
+| ----------------- | ---------------------------- | -------------------------------- |
+| theme             | "light" or "dark" or "system | UI theme preference              |
+| lastActiveProject | Project.id or null           | Currently selected project       |
+| storageVersion    | number                       | Versioning for future migrations |
 
-interface Iteration {
-	name: string;
-	codeFreezeDate: string; // UTC ISO string
-	endDate: string; // UTC ISO string
-	goals: Goal[];
-	updatePoints: UpdatePoint[];
-	impediments: Impediment[];
-	participants: Participant[];
-}
-```
+Error
+
+| Field    | Type                           | Description             |
+| -------- | ------------------------------ | ----------------------- |
+| id       | string                         | UUID v4                 |
+| message  | string                         | Error message text      |
+| severity | "error" or "warning" or "info" | Level of error severity |
 
 ### 2. State Management Hierarchy
 
