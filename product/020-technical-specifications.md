@@ -435,19 +435,20 @@ export const useValidatedStorage = () => {
 
 // Storage schemas type mapping
 type StorageSchemas = {
-	projects: typeof projectSchema;
+	projects: z.ZodArray<typeof projectSchema>; // Change to array type
 	settings: z.ZodObject<{
 		theme: z.ZodEnum<["light", "dark"]>;
 		lastActiveProject: z.ZodString;
+		storageVersion: z.ZodString; // Add version tracking
 	}>;
 };
 
-// Define storage schemas
 const storageSchemas: StorageSchemas = {
-	projects: projectSchema,
+	projects: z.array(projectSchema), // Enforce array type
 	settings: z.object({
 		theme: z.enum(["light", "dark"]),
 		lastActiveProject: z.string().optional(),
+		storageVersion: z.string().default("1.0"),
 	}),
 };
 ```
