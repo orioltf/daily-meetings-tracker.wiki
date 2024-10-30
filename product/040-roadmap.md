@@ -9,6 +9,9 @@
 2. Analytics features
    - Sprint metrics
    - Team velocity tracking
+3. Optimistic updates for better UX
+4. Batch operations to reduce storage writes
+5. Migration utilities for future schema changes
 
 ## Integration Features
 
