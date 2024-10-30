@@ -8,6 +8,11 @@
 - Leverage browser's local storage for all data persistence
 - Component-level state management without external libraries
 - Data Validation using Zod
+- Type-safe query capabilities
+- Error handling with typed errors
+- Atomic update operations to prevent data corruption
+- Version tracking for future migrations
+- Array validation for the projects collection
 
 ## Tech Stack
 
