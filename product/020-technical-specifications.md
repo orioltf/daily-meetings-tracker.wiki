@@ -486,6 +486,23 @@ export const useProjects = () => {
 	};
 };
 
+// Add type-safe error handling
+export type StorageError = {
+	type: "QUOTA_EXCEEDED" | "VALIDATION_ERROR" | "PARSE_ERROR";
+	message: string;
+	details?: unknown;
+};
+
+// Add error utilities
+export const createStorageError = (
+	type: StorageError["type"],
+	message: string,
+	details?: unknown
+): StorageError => ({
+	type,
+	message,
+	details,
+});
 ```
 
 ## Storage cleanup policies
