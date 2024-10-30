@@ -24,17 +24,13 @@ The specification serves as the primary reference for development, ensuring cons
 ## Tech Stack
 
 1. Core Technologies
-
    - Next.js with App Router
    - TypeScript
    - React Server Components
-
 2. UI Framework
-
    - Radix UI or Mantine (TBD)
    - CSS Modules for styling
    - Container queries for responsiveness
-
 3. Data Management
    - localStorage for persistence
    - React Context for state
@@ -72,8 +68,8 @@ The specification serves as the primary reference for development, ensuring cons
   - Shadcn/ui for components, with
   - Backend: None
 - Storage: localStorage (see separate technical document for detailed analysis)
-- State Management: React's built-in features and custom hooks only
-- Data Persistence: Single iteration per project model
+- State Management: React's built-in features: context and custom hooks only
+- Data Persistence: Single iteration per project model (for MVP)
 - Deployment: Vercel or Netlify (TBD)
 
 ## Storage
@@ -81,13 +77,6 @@ The specification serves as the primary reference for development, ensuring cons
 - Browser-based storage
 - Data persistence across browser sessions
 - Project-specific data separation
-
-Key considerations
-
-- Data structure complexity: We have nested data (projects, iterations, goals, updates, etc.)
-- Storage size: localStorage is limited to ~5MB while IndexedDB has much higher limits
-- Query needs: We'll need to query by project and iteration
-- Performance: We need fast access for real-time updates during daily sessions
 
 ## Route Structure
 
@@ -122,7 +111,7 @@ This allows to:
 
 ## State Management
 
-Use a hooks-based approach:
+Use a context and custom hooks-based approach:
 
 - Custom hooks for IndexedDB/localStorage interactions
 - React's useReducer for complex state
