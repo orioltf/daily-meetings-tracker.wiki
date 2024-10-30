@@ -15,14 +15,15 @@ src/
 
 docs/
   specifications/
-    010-product-overview.md        # High-level product overview
-    011-project-management.md      # Project management features (no code)
-    012-iteration-management.md    # Iteration management features (no code)
-    020-technical-overview.md      # Tech stack, architecture decisions
-    021-storage-strategy.md        # Storage approach (references types)
-    022-state-management.md        # State management approach (references types)
-    030-development-phases.md      # Development phases and roadmap
-    040-ui-components.md           # UI/UX guidelines and component specs
+    010-product-overview        # High-level product overview
+    011-project-management      # Project management features
+    012-iteration-management    # Iteration management features
+    020-technical-overview      # Tech stack, architecture decisions
+    021-storage-strategy        # Storage approach
+    022-state-management        # State management approach
+    023-data-structure          # Data structure and types
+    030-development-phases      # Development phases and roadmap
+    040-ui-components           # UI/UX guidelines and component specs
 ```
 
 ## Next steps

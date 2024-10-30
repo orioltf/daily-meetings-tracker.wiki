@@ -1,42 +1,5 @@
 # Storage Analysis for Daily Meetings Tracker
 
-## Data Structure Requirements
-
-```typescript
-interface Project {
-	id: string;
-	name: string;
-	teamMembers: string[];
-	currentIteration?: Iteration;
-}
-
-interface Iteration {
-	name: string;
-	codeFreezeDate: string; // UTC ISO string
-	endDate: string; // UTC ISO string
-	goals: {
-		id: string;
-		text: string;
-		completed: boolean;
-	}[];
-	updatePoints: {
-		id: string;
-		text: string;
-	}[];
-	impediments: {
-		id: string;
-		text: string;
-		resolved: boolean;
-	}[];
-	participants: {
-		name: string;
-		hasSpoken: boolean;
-	}[];
-}
-```
-
-## Storage Options Analysis
-
 ### localStorage
 
 #### Pros:
@@ -114,18 +77,16 @@ interface Iteration {
 
 1. **Storage Structure**:
 
-```typescript
-{
-	'projects': string[], // Array of project IDs
-	'project_${id}': Project,
-	'settings': {
-		theme: 'light' | 'dark',
-		lastActiveProject?: string
-	}
-}
-```
+This table shows the structure of the data in localStorage. Each row is a key-value pair.
 
-2. **Key Functions**:
+| Key               | Type                | Description                          |
+| ----------------- | ------------------- | ------------------------------------ |
+| projects          | string[]            | Array of project IDs                 |
+| project-${id}     | Project             | Project data for a specific ID       |
+| theme             | 'light' or 'dark'   | UI theme setting                     |
+| lastActiveProject | string or undefined | ID of last active project (optional) |
+
+1. **Key Functions**:
 
 ```typescript
 const storage = {
