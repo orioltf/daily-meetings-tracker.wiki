@@ -1,30 +1,5 @@
 # Project Selection Technical Specification
 
-## Data Structures
-
-```typescript
-interface Project {
-	id: string; // UUID v4
-	name: string; // Unique, required
-	teamMembers?: string[];
-	currentIterationName: Iteration; // required
-	lastAccessed?: string; // ISO date string
-}
-
-interface ProjectValidation {
-	name: {
-		required: true;
-		unique: true;
-		minLength: 1;
-		maxLength: 100;
-	};
-	currentIterationName: {
-		required: true;
-		unique: false;
-	};
-}
-```
-
 ## Features and Requirements
 
 ### 1. Project Creation
@@ -75,32 +50,6 @@ interface ProjectValidation {
 
 ### 4. Storage and Data Integrity
 
-#### Data Structure in localStorage
-
-```typescript
-{
-  'projects': string[];  // Array of project IDs
-  'project_${id}': Project;
-  'lastAccessedProject': string;  // Project ID
-}
-```
-
-#### Data Validation
-
-```typescript
-const validateProject = (project: unknown): Project => {
-	const schema = z.object({
-		id: z.string().uuid(),
-		name: z.string().min(1).max(100),
-		teamMembers: z.array(z.string()).optional(),
-		currentIterationName: iterationSchema,
-		lastAccessed: z.string().datetime().optional(),
-	});
-
-	return schema.parse(project);
-};
-```
-
 #### Corruption Handling
 
 1. Attempt to load project data
@@ -111,22 +60,6 @@ const validateProject = (project: unknown): Project => {
    - Log error details (development only)
 
 ### 5. State Management
-
-#### Project Context
-
-```typescript
-interface ProjectContextValue {
-	projects: Project[];
-	currentProject: Project | null;
-	lastAccessedProject: string | null;
-	actions: {
-		createProject: (project: Omit<Project, "id">) => void;
-		updateProject: (project: Project) => void;
-		deleteProject: (id: string) => void;
-		selectProject: (id: string) => void;
-	};
-}
-```
 
 #### Actions
 
@@ -164,16 +97,6 @@ type ProjectAction =
 
 ### 7. Error Handling
 
-#### Validation Errors
-
-```typescript
-interface ProjectError {
-	type: "VALIDATION" | "STORAGE" | "CORRUPTION";
-	message: string;
-	field?: string;
-}
-```
-
 #### Error Scenarios
 
 1. Name uniqueness violation
@@ -187,29 +110,6 @@ interface ProjectError {
 2. Show inline validation errors in forms
 3. Provide recovery options where applicable
 4. Log errors in development environment
-
-### 8. UI Components
-
-#### Project List
-
-```typescript
-interface ProjectListProps {
-	projects: Project[];
-	onSelect: (id: string) => void;
-	onDelete: (id: string) => void;
-	onEdit: (id: string) => void;
-}
-```
-
-#### Project Quick Switch
-
-```typescript
-interface ProjectQuickSwitchProps {
-	projects: Project[];
-	currentProjectId: string;
-	onSwitch: (id: string) => void;
-}
-```
 
 ### 9. Implementation Notes
 
