@@ -270,6 +270,22 @@ export const useProjectValidation = () => {
 
 // Storage validation wrapper
 export const createValidatedStorage = () => {
+	const MAX_STORAGE_SIZE = 4 * 1024 * 1024; // 4MB safe limit
+
+	const checkStorageQuota = () => {
+		let totalSize = 0;
+		for (let key in localStorage) {
+			if (localStorage.hasOwnProperty(key)) {
+				totalSize += localStorage[key].length * 2; // UTF-16 characters = 2 bytes
+			}
+		}
+		return {
+			size: totalSize,
+			percentUsed: (totalSize / MAX_STORAGE_SIZE) * 100,
+			isNearLimit: totalSize > MAX_STORAGE_SIZE * 0.8,
+		};
+	};
+
 	const setItem = async <T extends keyof StorageSchemas>(
 		key: T,
 		value: unknown
@@ -281,7 +297,16 @@ export const createValidatedStorage = () => {
 			throw new Error(`Invalid data for ${key}: ${result.error.message}`);
 		}
 
-		localStorage.setItem(key, JSON.stringify(result.data));
+		const serialized = JSON.stringify(result.data);
+		const quota = checkStorageQuota();
+
+		if (quota.isNearLimit) {
+			throw new Error(
+				`Storage quota nearly exceeded (${quota.percentUsed.toFixed(1)}% used)`
+			);
+		}
+
+		localStorage.setItem(key, serialized);
 	};
 
 	const getItem = <T extends keyof StorageSchemas>(
@@ -302,7 +327,25 @@ export const createValidatedStorage = () => {
 		return result.data;
 	};
 
-	return { setItem, getItem };
+	const queryProjects = (
+		predicate: (project: Project) => boolean
+	): Project[] => {
+		const projects = getItem("projects") || [];
+		return Array.isArray(projects) ? projects.filter(predicate) : [];
+	};
+
+	const getCurrentIteration = (projectId: string) => {
+		const project = queryProjects((p) => p.id === projectId)[0];
+		return project?.currentIteration || null;
+	};
+
+	return {
+		setItem,
+		getItem,
+		checkStorageQuota,
+		queryProjects,
+		getCurrentIteration,
+	};
 };
 
 // Example usage with error handling
