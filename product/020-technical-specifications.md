@@ -1,18 +1,34 @@
 # Technical Specifications
 
-## Key Technical Principles
+## Architecture Principles
 
-- Minimize JavaScript usage where CSS can handle the functionality
-- Use container queries for responsive layouts instead of media queries
-- Store dates in UTC, display in local time
-- Leverage browser's local storage for all data persistence
-- Component-level state management without external libraries
-- Data Validation using Zod
-- Type-safe query capabilities
-- Error handling with typed errors
-- Atomic update operations to prevent data corruption
-- Version tracking for future migrations
-- Array validation for the projects collection
+- Browser-only application
+- No external dependencies for state management
+- Type-safe throughout
+- Progressive enhancement
+
+## Tech Stack
+
+1. Core Technologies
+
+   - Next.js with App Router
+   - TypeScript
+   - React Server Components
+
+2. UI Framework
+
+   - Radix UI or Mantine (TBD)
+   - CSS Modules for styling
+   - Container queries for responsiveness
+
+3. Data Management
+   - localStorage for persistence
+   - React Context for state
+   - Zod for validation
+   - UTC dates for consistency, display in local time
+   - Version tracking for future migrations
+
+## Key Technical Principles
 
 ## Tech Stack
 
