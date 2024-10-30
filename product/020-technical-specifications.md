@@ -194,8 +194,8 @@ const iterationSchema = z
 		endDate: dateSchema,
 		goals: z.array(completableItemSchema),
 		updatePoints: z.array(updatePointSchema),
-		impediments: z.array(completableItemSchema),
-		participants: z.array(participantSchema),
+		impediments: z.array(completableItemSchema).optional(),
+		participants: z.array(participantSchema).optional(),
 	})
 	.refine((data) => new Date(data.codeFreezeDate) < new Date(data.endDate), {
 		message: "Code freeze date must be before iteration end date",
