@@ -2,16 +2,42 @@
 
 This is browser-based application designed to streamline and enhance the management of dailies or stand-up meetings. The application aims to help improve team communication, track iteration progress, and maintain focus on iteration goals, without requiring authentication, while storing data locally in the browser.
 
-# Key Features
+## Purpose
 
-- Intuitive user interface with different sections: General Information, Iteration Goals, Update focus points, Impediments, and Participants
-- All sections and their configs visible at once
-- Each section is configurable to adapt to team-specific needs
-- Real-time updates
-- Responsive design for accessibility across devices
-- Theme-able design (light-dark)
-- Configuration and state persistent across browser sessions
+- Browser-based daily standup management
+- Local storage, no authentication
+- Focus on team communication and iteration tracking
+
+## Core Principles
+
+- Simplicity first
 - Single active iteration per project
+- All configurations visible at once
+- Local-first data storage
+- Responsive design for accessibility across devices
+- Theme-able design (light-dark) for accessibility
+- Configuration and state persistent across browser sessions
+
+## Key Features
+
+1. Project Management
+
+   - Multiple project support
+   - Quick project switching
+   - Project-specific configurations
+
+2. Iteration Management
+
+   - Single active iteration
+   - Goal tracking
+   - Update points
+   - Impediments tracking
+   - Participant management
+
+3. User Experience
+   - Theme support (light/dark)
+   - Responsive design
+   - Persistent configurations
 
 # MVP Features
 
