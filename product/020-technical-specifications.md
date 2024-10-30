@@ -451,6 +451,41 @@ const storageSchemas: StorageSchemas = {
 		storageVersion: z.string().default("1.0"),
 	}),
 };
+
+// Add a more developer-friendly hook
+export const useProjects = () => {
+	const storage = useValidatedStorage();
+
+	return {
+		getAllProjects: () => storage.safeGetItem("projects"),
+		getProjectById: (id: string) =>
+			storage.queryProjects((p) => p.id === projectId)[0] || null,
+		getCurrentIteration: (projectId: string) =>
+			storage.getCurrentIteration(projectId),
+
+		// Add atomic update operations
+		updateProject: async (projectId: string, updates: Partial<Project>) => {
+			const projects = storage.getItem("projects") || [];
+			const updatedProjects = projects.map((p) =>
+				p.id === projectId ? { ...p, ...updates } : p
+			);
+			return storage.safeSetItem("projects", updatedProjects);
+		},
+
+		// Add error-safe operations
+		safeDeleteProject: async (projectId: string) => {
+			try {
+				const projects = storage.getItem("projects") || [];
+				const updatedProjects = projects.filter((p) => p.id !== projectId);
+				return storage.safeSetItem("projects", updatedProjects);
+			} catch (error) {
+				console.error("Failed to delete project:", error);
+				return { success: false, error };
+			}
+		},
+	};
+};
+
 ```
 
 ## Storage cleanup policies
