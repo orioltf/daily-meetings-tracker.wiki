@@ -97,12 +97,19 @@ If we need to switch to IndexedDB in the future:
 
 This table shows the structure of the data in localStorage. Each row is a key-value pair.
 
-| Key               | Type                | Description                          |
-| ----------------- | ------------------- | ------------------------------------ |
-| projects          | string[]            | Array of project IDs                 |
-| project-${id}     | Project             | Project data for a specific ID       |
-| theme             | 'light' or 'dark'   | UI theme setting                     |
-| lastActiveProject | string or undefined | ID of last active project (optional) |
+| Key           | Type         | Description                    |
+| ------------- | ------------ | ------------------------------ |
+| projects      | Project.id[] | Array of project IDs           |
+| project-${id} | Project      | Project data for a specific ID |
+| settings      | Settings     | Global settings                |
+
+Settings:
+
+| Field             | Type                          | Description                          |
+| ----------------- | ----------------------------- | ------------------------------------ |
+| theme             | 'light' or 'dark' or 'system' | UI theme setting                     |
+| lastActiveProject | Project.id or undefined       | ID of last active project (optional) |
+| storageVersion    | string                        | Storage version                      |
 
 #### Key Operations
 
