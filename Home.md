@@ -15,12 +15,12 @@ src/
 
 docs/
   specifications/
-    010-product-overview        # High-level product overview
-    011-project-management      # Project management features
-    012-iteration-management    # Iteration management features
-    020-technical-overview      # Tech stack, architecture decisions
-    021-storage-strategy        # Storage approach
-    022-state-management        # State management approach
+    010-product-overview            # High-level product overview
+    011-project-specifications      # Project management features
+    012-iteration-specifications    # Iteration management features
+    020-technical-specifications    # Tech stack, architecture decisions
+    021-storage-specifications      # Storage approach
+    022-state-management         # State management approach
     023-data-structure          # Data structure and types
     030-development-phases      # Development phases and roadmap
     040-ui-components           # UI/UX guidelines and component specs
