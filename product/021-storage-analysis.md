@@ -1,8 +1,10 @@
 # Storage Analysis for Daily Meetings Tracker
 
-### localStorage
+This document analyzes the tradeoffs between using `localStorage` versus `IndexedDB` for storing application data in the Daily Meetings Tracker. The analysis considers factors like storage capacity, API complexity, performance characteristics, and implementation requirements to arrive at a recommended approach.
 
-#### Pros:
+## `localStorage`
+
+### Pros:
 
 - Simple API, easier to implement
 - Synchronous operations
@@ -10,7 +12,7 @@
 - Excellent browser support
 - No need for complex setup
 
-#### Cons:
+### Cons:
 
 - Limited storage (usually ~5MB)
 - String-only storage requires serialization/deserialization
@@ -18,7 +20,7 @@
 - Blocks the main thread during operations
 - No structured query support
 
-#### Storage Size Estimation (per project):
+### Storage Size Estimation (per project):
 
 - Project metadata: ~100 bytes
 - Team members (20 members): ~400 bytes
@@ -26,9 +28,9 @@
 - Total per project: ~3KB
 - Estimated max projects in 5MB: ~1,600 projects
 
-### IndexedDB
+## `IndexedDB`
 
-#### Pros:
+### Pros:
 
 - Larger storage limits (browser dependent, but typically 50% of available disk space)
 - Better performance for large datasets
@@ -38,7 +40,7 @@
 - Structured query support
 - Transaction support
 
-#### Cons:
+### Cons:
 
 - More complex API
 - Requires more boilerplate code
@@ -47,9 +49,9 @@
 
 ## Recommendation
 
-✅ localStorage
+✅ `localStorage`
 
-### Rationale:
+## Rationale:
 
 1. **Data Size**: Our data model is relatively small and well within localStorage limits
 
@@ -73,7 +75,7 @@
    - Easier to maintain
    - Lower bug potential
 
-### Implementation Strategy:
+## Implementation Strategy:
 
 1. **Storage Structure**:
 
@@ -86,7 +88,7 @@ This table shows the structure of the data in localStorage. Each row is a key-va
 | theme             | 'light' or 'dark'   | UI theme setting                     |
 | lastActiveProject | string or undefined | ID of last active project (optional) |
 
-1. **Key Functions**:
+2. **Key Functions**:
 
 ```typescript
 const storage = {
