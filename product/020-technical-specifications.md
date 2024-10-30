@@ -46,13 +46,7 @@ The specification serves as the primary reference for development, ensuring cons
   - TypeScript
   - Next.js with App Router
   - Styling:
-    - Primary: shadcn/ui with:
-      - minimal CSS Modules
-      - `default` style
-      - `rsc` true
-      - `tsx` true
-      - `cssVariables` true
-      - next-theme
+    - Primary: RadixUI with Radix Theme or Mantine (TBD)
     - No Tailwind!
     - Theme support: CSS light-dark() function
       ```css
@@ -65,7 +59,6 @@ The specification serves as the primary reference for development, ensuring cons
       }
       ```
     - Responsive Design: CSS Container Queries for component-level responsiveness
-  - Shadcn/ui for components, with
   - Backend: None
 - Storage: localStorage (see separate technical document for detailed analysis)
 - State Management: React's built-in features: context and custom hooks only
