@@ -82,3 +82,4 @@ The roadmap is flexible and will be adjusted based on user feedback and changing
 5. Scalability expectations
 6. Compliance and security requirements
 7. Storage optimization and cleanup strategies
+8. PWA support
